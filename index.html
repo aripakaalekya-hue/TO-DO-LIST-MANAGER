@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h1>My To Do List</h1>
+
+    <!-- Add Task -->
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Add your task" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- Task Actions -->
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {% if task['done'] %}
+                <span class="done">{{ task['name'] }}</span>
+            {% else %}
+                <span>{{ task['name'] }}</span>
+            {% endif %}
+
+            <div>
+                {% if not task['done'] %}
+                    <a href="/complete/{{ loop.index0 }}">✔</a>
+                {% endif %}
+                <a href="/delete/{{ loop.index0 }}">❌</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <!-- ✅ VIEW TASK SECTION (Added only this) -->
+    <h2>View Tasks</h2>
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {% if task['done'] %}
+                    <span class="done">{{ task['name'] }}</span>
+                {% else %}
+                    {{ task['name'] }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    <!-- Stats -->
+    <p>
+        Total: {{ total }} |
+        Completed: {{ completed }} |
+        Incomplete: {{ incomplete }}
+    </p>
+
+</div>
+</body>
+</html>
+
+
